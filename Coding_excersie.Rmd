@@ -1,0 +1,58 @@
+---
+title: "Coding_Exercises"
+author: "Makayla Hoggard"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+source("setup.R")
+
+```
+
+```{r}
+data("knz_bison")
+```
+Create a new column in the bison dataset that calculates the individual’s age at the time of observation.
+```{r}
+bison <- knz_bison %>%
+  mutate(age = 2025-animal_yob)
+```
+
+Write a function that will first filter the bison dataset based on any user-specified weight threshold (returning the filtered dataset).
+```{r}
+filter_weight <- function(min_weight) {
+  library(dplyr)
+  
+  knz_bison %>%
+    filter(animal_weight > min_weight)
+}
+
+heavy_bison <- filter_weight(500)
+head(heavy_bison)
+
+
+```
+
+Create a boxplot showing weight distribution between male and female bison, and then conduct a t-test to see if weight is significantly difference between males and females.
+```{r}
+knz_bison %>% 
+  ggplot(aes(x = animal_sex, y = animal_weight)) +
+  geom_boxplot() +
+labs(
+  title = "Bison weight vs sex",
+  x = "sex",
+  y = "weight"
+)
+```
+```{r}
+  t.test(animal_weight ~ animal_sex, data = knz_bison)
+```
+The p value is 6.953 e ^-5 which shows that there is a big difference in weight between sex. 
+
+
+
